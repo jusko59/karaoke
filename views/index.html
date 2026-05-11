@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karaoke</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/index.css">
+</head>
+
+<body class="karaoke-bg">
+
+  <nav class="navbar navbar-dark glass-nav">
+    <div class="container">
+      <span class="navbar-brand fw-bold">Karaoké</span>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+
+  <main class="container py-2">
+    <div class="row g-2">
+      
+      <!--
+      ====================
+      CARD : SAISIE PSEUDO
+      ====================
+      -->
+
+      <div class="col-12 player-setup-wrap" id="playerSetupCard">
+        <div class="card shadow-lg border-0 rounded-4">
+          <div class="card-body p-4">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-5">
+                <label class="form-label fw-semibold">Pseudo</label>
+                <input type="text" id="username" class="form-control form-control-lg" placeholder="Votre pseudo">
+              </div>
+              <div class="col-md-auto d-flex gap-2 flex-wrap">
+                <button id="btnSetUsername" class="btn btn-primary btn-lg">Valider</button>
+              </div>
+            </div>
+            <div id="mainAlert" class="alert d-none mt-3 mb-0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!--
+      =======================
+      CARD : LISTE DES TITRES
+      =======================
+      -->
+      
+      <div class="col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4 h-100">
+          <div class="card-body p-2">
+            <h2 class="h5 text-center">Liste des titres</h2>
+
+            <div class="titresListe mb-4" id="titresListe">
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!--
+      =============================
+      CARD : LISTE DES PARTICIPANTS
+      =============================
+      -->
+      
+      <div class="col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4 mb-2">
+          <div class="card-body p-4">
+            <h2 class="h5 mb-3 text-center">Participants</h2>
+            <div id="playersList"></div>
+          </div>
+        </div>
+
+      <!--
+      =========================
+      CARD : LISTE DES DEMANDES
+      =========================
+      -->
+      
+        <div class="card shadow-lg border-0 rounded-4">
+          <div class="card-body p-4">
+            <div align="center">
+              <div class="input-group mb-3 d-block">
+                  <h2 class="h5 mb-3 text-center">Demande</h2>
+                  <div id="pseudoAffiche" class="h3"></div>
+                  <div id="TitreAffiche" class="h5"></div>
+                  <input type="hidden" id="idChansonHidden" name="idChansonHidden" value="">
+                  <input type="hidden" id="pseudoHidden" name="pseudoHidden" value="">
+                  <button id="btnDemande" class="btn btn-primary btn-lg rounded-3 mt-2">Créer</button>
+                  <!-- <button id="btnDemande" class="btn text-primary btn-lg">Créer</button> -->
+                </div>
+            </div>
+            Listes des demandes :
+            <div id="demandesListe" class="demandesListe mt-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!--
+  ===============
+  TOAST CONTAINER
+  ===============
+  -->
+      
+  <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer"></div>
+  
+
+
+  <script src="./socket.io/socket.io.js"></script>
+  <script src="./js/index.js"></script>
+</body>
+
+</html>
